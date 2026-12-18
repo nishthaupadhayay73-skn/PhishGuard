@@ -1,0 +1,51 @@
+{
+  "classification_report": {
+    "Phishing": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 100.0
+    },
+    "Safe": {
+      "precision": 0.9519230769230769,
+      "recall": 0.99,
+      "f1-score": 0.9705882352941176,
+      "support": 100.0
+    },
+    "Suspicious": {
+      "precision": 0.9895833333333334,
+      "recall": 0.95,
+      "f1-score": 0.9693877551020408,
+      "support": 100.0
+    },
+    "accuracy": 0.98,
+    "macro avg": {
+      "precision": 0.9805021367521367,
+      "recall": 0.98,
+      "f1-score": 0.9799919967987195,
+      "support": 300.0
+    },
+    "weighted avg": {
+      "precision": 0.9805021367521366,
+      "recall": 0.98,
+      "f1-score": 0.9799919967987195,
+      "support": 300.0
+    }
+  },
+  "feature_importances": {
+    "urgent_hits": 0.3013677967852859,
+    "text_len_norm": 0.27546185169950166,
+    "cred_hits": 0.20872572792083297,
+    "upper_ratio": 0.06642949043780565,
+    "link_density": 0.042456064461020356,
+    "short_link": 0.03013563855396796,
+    "ip_in_url": 0.02439002232331617,
+    "at_in_url": 0.02361942419858296,
+    "risky_tld": 0.019338503531059037,
+    "many_dots": 0.007297119167335739,
+    "risky_ext": 0.0007783609212916113,
+    "has_html": 0.0
+  },
+  "n_train": 1200,
+  "n_test": 300
+}

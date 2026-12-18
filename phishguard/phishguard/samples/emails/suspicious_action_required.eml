@@ -1,0 +1,12 @@
+From: Example Library <library@example.test>
+To: student@example.test
+Subject: Action required: library card renewal
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+Action required: your library card expires soon. Please renew at
+http://library.example.test/account/renew
+
+Regards,
+Library team

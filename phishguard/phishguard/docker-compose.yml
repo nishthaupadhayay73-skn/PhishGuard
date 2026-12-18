@@ -1,0 +1,12 @@
+services:
+  phishguard:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"   # reachable only from this machine
+    environment:
+      PHISHGUARD_WEB_DIR: /app/web
+      PHISHGUARD_SAMPLES_DIR: /app/samples
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    restart: unless-stopped

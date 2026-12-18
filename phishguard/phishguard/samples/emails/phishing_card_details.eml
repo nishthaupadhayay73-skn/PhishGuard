@@ -1,0 +1,25 @@
+From: "Example Bank Billing" <billing@examplebank.test>
+Reply-To: recovery@bank-secure-support.example.gq
+To: customer@example.test
+Subject: Final notice: provide your card details to avoid account closure
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="pgc2"
+
+--pgc2
+Content-Type: text/plain; charset=utf-8
+
+FINAL NOTICE
+
+Your account has been flagged for unusual activity. To avoid permanent
+suspension, please confirm your card number, CVV and social security number
+immediately by opening the attached secure form.
+
+This is your last chance. Act now.
+
+--pgc2
+Content-Type: application/octet-stream; name="secure_form.docm"
+Content-Disposition: attachment; filename="secure_form.docm"
+Content-Transfer-Encoding: base64
+
+RkFLRSBURVNUIERPQ00gLSBOT1QgQSBSRUFMIEZJTEU=
+--pgc2--

@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhishGuard – Email & URL Phishing Detection</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+  <!-- ═══ TOP NAVIGATION BAR ═════════════════════════════════════════════ -->
+  <header class="topbar" role="banner">
+    <div class="brand">
+      <svg class="logo-icon" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+        <circle cx="18" cy="18" r="17" stroke="#5aa9ff" stroke-width="2"/>
+        <path d="M18 8 L28 14 L28 22 Q28 29 18 32 Q8 29 8 22 L8 14 Z"
+              fill="#0d2048" stroke="#5aa9ff" stroke-width="1.5"/>
+        <path d="M13 18 L16.5 21.5 L23 15" stroke="#3ddc97" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <div class="brand-text">
+        <h1>PhishGuard</h1>
+        <span class="brand-sub">Email &amp; URL Phishing Detection</span>
+      </div>
+    </div>
+    <nav class="nav-tabs" role="tablist" aria-label="Main navigation">
+      <button class="nav-tab active" id="nav-analyze" data-view="analyze" role="tab" aria-selected="true">
+        <span class="nav-icon">&#9678;</span> Analyze
+      </button>
+      <button class="nav-tab" id="nav-dashboard" data-view="dashboard" role="tab" aria-selected="false">
+        <span class="nav-icon">&#9707;</span> Dashboard
+      </button>
+    </nav>
+    <div class="topbar-right">
+      <div class="ml-badge" id="ml-badge" title="ML engine status">
+        <span class="ml-dot" id="ml-dot"></span>
+        <span id="ml-label">ML Loading&hellip;</span>
+      </div>
+      <div class="server-status" id="server-status" role="status">
+        <span class="status-dot" id="status-dot"></span>
+        <span id="status-text">Connecting&hellip;</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ ANALYZE VIEW ═══════════════════════════════════════════════════ -->
+  <main id="view-analyze" class="view active" aria-label="Analyze a URL or email">
+
+    <div class="analyze-layout">
+
+      <!-- Left: Input Panel -->
+      <section class="panel input-panel" aria-labelledby="input-heading">
+        <div class="panel-header">
+          <h2 id="input-heading">
+            <span class="panel-icon">&#128270;</span> Scan Input
+          </h2>
+          <span class="panel-badge safe-badge">Never opens links</span>
+        </div>
+
+        <div class="type-switcher" role="tablist" aria-label="Input type">
+          <button class="type-btn active" role="tab" aria-selected="true"
+                  data-mode="url" id="tab-url">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M12.586 4.586a2 2 0 112.828 2.828l-3 3a2 2 0 01-2.828 0 1 1 0 00-1.414 1.414 4 4 0 005.656 0l3-3a4 4 0 00-5.656-5.656l-1.5 1.5a1 1 0 101.414 1.414l1.5-1.5zm-5 5a2 2 0 012.828 0 1 1 0 101.414-1.414 4 4 0 00-5.656 0l-3 3a4 4 0 105.656 5.656l1.5-1.5a1 1 0 10-1.414-1.414l-1.5 1.5a2 2 0 11-2.828-2.828l3-3z"/></svg>
+            URL
+          </button>
+          <button class="type-btn" role="tab" aria-selected="false"
+                  data-mode="email" id="tab-email">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+            Email
+          </button>
+        </div>
+
+        <div class="input-group">
+          <label for="main-input" class="input-label" id="input-label">URL to analyze</label>
+          <textarea
+            id="main-input"
+            rows="5"
+            spellcheck="false"
+            autocomplete="off"
+            placeholder="Paste a URL, e.g.  http://paypal.com@192.0.2.45/login"
+            aria-describedby="input-hint"
+          ></textarea>
+          <p class="input-hint" id="input-hint">
+            Only the text is read. No links are visited or downloaded.
+          </p>
+        </div>
+
+        <div class="sample-row">
+          <label for="sample-select" class="sr-only">Load a sample</label>
+          <select id="sample-select" aria-label="Load a sample input">
+            <option value="">&#128196; Load a sample&hellip;</option>
+          </select>
+        </div>
+
+        <div class="action-row">
+          <button class="btn btn-primary" id="btn-analyze" type="button">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M8 4a4 4 0 100 8 4 4 0 000-8zM2 8a6 6 0 1110.89 3.476l4.817 4.817a1 1 0 01-1.414 1.414l-4.816-4.816A6 6 0 012 8z" clip-rule="evenodd"/></svg>
+            Analyze
+          </button>
+          <button class="btn btn-secondary" id="btn-demo" type="button">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+            Run Demo
+          </button>
+          <button class="btn btn-ghost btn-danger" id="btn-reset" type="button"
+                  title="Clear all history">
+            <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+            Reset
+          </button>
+        </div>
+
+        <div class="error-banner" id="error-banner" role="alert" hidden>
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+          <span id="error-text"></span>
+        </div>
+      </section>
+
+      <!-- Right: Result Panel -->
+      <section class="panel result-panel" aria-labelledby="result-heading" aria-live="polite">
+        <div class="panel-header">
+          <h2 id="result-heading">
+            <span class="panel-icon">&#128202;</span> Analysis Result
+          </h2>
+        </div>
+        <div id="result-area">
+          <div class="empty-state">
+            <svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
+              <circle cx="32" cy="32" r="31" stroke="#26334f" stroke-width="2"/>
+              <path d="M32 16 L44 23 L44 37 Q44 48 32 51 Q20 48 20 37 L20 23 Z"
+                    fill="#0d1f3c" stroke="#26334f" stroke-width="2"/>
+              <path d="M26 32 L30 36 L38 28" stroke="#26334f" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <p class="empty-title">Ready to Analyze</p>
+            <p class="empty-sub">Paste a URL or email above and press Analyze,<br>or click <strong>Run Demo</strong> to see it in action.</p>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ═══ DASHBOARD VIEW ══════════════════════════════════════════════════ -->
+  <main id="view-dashboard" class="view" aria-label="Detection dashboard" hidden>
+
+    <!-- KPI Cards -->
+    <section class="kpi-row" aria-label="Summary statistics">
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-total">&#8614;</div>
+        <div class="kpi-body">
+          <span class="kpi-value" id="kpi-total">0</span>
+          <span class="kpi-label">Total Scanned</span>
+        </div>
+      </div>
+      <div class="kpi-card kpi-high">
+        <div class="kpi-icon">&#9888;</div>
+        <div class="kpi-body">
+          <span class="kpi-value" id="kpi-high">0</span>
+          <span class="kpi-label">High Risk</span>
+        </div>
+      </div>
+      <div class="kpi-card kpi-med">
+        <div class="kpi-icon">&#9865;</div>
+        <div class="kpi-body">
+          <span class="kpi-value" id="kpi-med">0</span>
+          <span class="kpi-label">Medium Risk</span>
+        </div>
+      </div>
+      <div class="kpi-card kpi-low">
+        <div class="kpi-icon">&#10003;</div>
+        <div class="kpi-body">
+          <span class="kpi-value" id="kpi-low">0</span>
+          <span class="kpi-label">Low Risk</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-avg">&#126;</div>
+        <div class="kpi-body">
+          <span class="kpi-value" id="kpi-avg">0</span>
+          <span class="kpi-label">Avg Rule Score</span>
+        </div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-icon kpi-ml">&#9881;</div>
+        <div class="kpi-body">
+          <span class="kpi-value" id="kpi-ml-avg">0</span>
+          <span class="kpi-label">Avg ML Score</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Charts Row -->
+    <section class="charts-row" aria-label="Risk breakdown charts">
+      <!-- Severity donut -->
+      <div class="chart-card" aria-labelledby="chart-dist-h">
+        <h3 id="chart-dist-h">Severity Distribution</h3>
+        <div class="donut-wrap">
+          <svg id="donut-svg" viewBox="0 0 120 120" aria-label="Severity donut chart" role="img">
+            <circle id="donut-bg"  cx="60" cy="60" r="45" fill="none" stroke="#1a2744" stroke-width="18"/>
+            <circle id="donut-low" cx="60" cy="60" r="45" fill="none" stroke="#3ddc97" stroke-width="18"
+                    stroke-dasharray="0 283" stroke-dashoffset="0" class="donut-seg"/>
+            <circle id="donut-med" cx="60" cy="60" r="45" fill="none" stroke="#ffb347" stroke-width="18"
+                    stroke-dasharray="0 283" stroke-dashoffset="0" class="donut-seg"/>
+            <circle id="donut-hi"  cx="60" cy="60" r="45" fill="none" stroke="#ff5d6c" stroke-width="18"
+                    stroke-dasharray="0 283" stroke-dashoffset="0" class="donut-seg"/>
+            <text x="60" y="55" text-anchor="middle" class="donut-num" id="donut-center-num">0</text>
+            <text x="60" y="68" text-anchor="middle" class="donut-sub">total</text>
+          </svg>
+          <ul class="donut-legend" aria-label="Legend">
+            <li><span class="dot high"></span> High</li>
+            <li><span class="dot med"></span> Medium</li>
+            <li><span class="dot low"></span> Low</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Rule vs ML score bar chart -->
+      <div class="chart-card chart-bars-card" aria-labelledby="chart-bars-h">
+        <h3 id="chart-bars-h">Rule vs ML Score (Last 10)</h3>
+        <div class="bar-chart-wrap">
+          <div class="bar-chart" id="bar-chart" aria-label="Recent scores bar chart">
+            <div class="bar-empty">No data yet</div>
+          </div>
+          <div class="bar-legend">
+            <span class="dot accent"></span> Rule Score &nbsp;
+            <span class="dot ml"></span> ML Score
+          </div>
+        </div>
+      </div>
+
+      <!-- Threat type distribution -->
+      <div class="chart-card" aria-labelledby="chart-type-h">
+        <h3 id="chart-type-h">Scan Type Split</h3>
+        <div class="type-chart" id="type-chart">
+          <div class="type-seg-wrap">
+            <div class="type-track">
+              <div class="type-seg seg-url" id="seg-url"></div>
+              <div class="type-seg seg-email" id="seg-email"></div>
+            </div>
+            <div class="type-labels">
+              <span><span class="dot accent"></span> <span id="url-pct">0%</span> URL</span>
+              <span><span class="dot email-dot"></span> <span id="email-pct">0%</span> Email</span>
+            </div>
+          </div>
+        </div>
+        <div class="mitre-tags" aria-label="MITRE ATT&amp;CK mappings">
+          <p class="mitre-title">MITRE ATT&amp;CK</p>
+          <span class="tag">T1566 Phishing</span>
+          <span class="tag">T1566.001 Attachment</span>
+          <span class="tag">T1566.002 Link</span>
+          <span class="tag">T1598 Info Phishing</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Activity Feed -->
+    <section class="panel feed-panel" aria-labelledby="feed-heading">
+      <div class="panel-header">
+        <h2 id="feed-heading">
+          <span class="panel-icon">&#9654;</span> Live Activity Feed
+        </h2>
+        <div class="feed-controls">
+          <input type="search" id="feed-search" placeholder="Search target&hellip;"
+                 aria-label="Search activity feed">
+          <select id="feed-level-filter" aria-label="Filter by risk level">
+            <option value="all">All Levels</option>
+            <option value="High">High</option>
+            <option value="Medium">Medium</option>
+            <option value="Low">Low</option>
+          </select>
+          <select id="feed-kind-filter" aria-label="Filter by type">
+            <option value="all">All Types</option>
+            <option value="url">URL</option>
+            <option value="email">Email</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="feed-table" role="grid" aria-label="Detection activity">
+          <thead>
+            <tr>
+              <th scope="col">Time</th>
+              <th scope="col">Type</th>
+              <th scope="col">Target</th>
+              <th scope="col">Rule Score</th>
+              <th scope="col">ML Score</th>
+              <th scope="col">ML Label</th>
+              <th scope="col">Text Label</th>
+              <th scope="col">Level</th>
+            </tr>
+          </thead>
+          <tbody id="feed-tbody"></tbody>
+        </table>
+        <div class="empty-state feed-empty" id="feed-empty">
+          <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="23" stroke="#26334f" stroke-width="1.5"/>
+            <path d="M15 24h18M24 15v18" stroke="#26334f" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <p>No activity yet. Click <strong>Run Demo</strong> in the Analyze tab, or run:</p>
+          <code>python scripts/demo_simulator.py</code>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ═══ FINDING DRAWER ══════════════════════════════════════════════════ -->
+  <aside id="drawer" class="drawer" hidden aria-label="Finding details" role="complementary">
+    <div class="drawer-backdrop" id="drawer-backdrop"></div>
+    <div class="drawer-panel">
+      <div class="drawer-header">
+        <h2 id="drawer-heading">Finding Details</h2>
+        <button class="drawer-close" id="drawer-close" aria-label="Close finding details">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clip-rule="evenodd"/>
+          </svg>
+        </button>
+      </div>
+      <div id="drawer-body" class="drawer-body"></div>
+    </div>
+  </aside>
+
+  <footer class="app-footer">
+    <span>PhishGuard v1.0.0 &mdash; Defence only &middot; Never opens links &middot; For education and authorised lab use</span>
+    <span class="footer-warn">&#9888; Rules can miss new attacks and may raise false alarms. Always verify with other means.</span>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

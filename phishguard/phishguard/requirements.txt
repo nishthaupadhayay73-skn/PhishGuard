@@ -1,0 +1,2 @@
+# PhishGuard has no runtime dependencies (standard library only).
+# Developer tools are in requirements-dev.txt

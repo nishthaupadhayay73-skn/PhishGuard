@@ -1,0 +1,16 @@
+# label|url  -- all fake, reserved example domains / documentation IPs. Never visited.
+# ── Benign (score should be 0) ───────────────────────────────────────────────────────
+Benign|https://www.example.com/docs/getting-started
+Benign|https://github.com/example/project
+Benign|https://docs.example.test/api/reference
+Benign|https://support.example.test/ticket/12345
+# ── Suspicious (score should be Medium) ──────────────────────────────────────────────
+Suspicious|http://example.com/login
+Suspicious|https://secure.update.account.example.test/verify
+Suspicious|https://bit.ly/3AbCdEf
+Suspicious|http://library.example.test/account/renew/update
+# ── Malicious (score should be High) ─────────────────────────────────────────────────
+Malicious|http://paypal.com@192.0.2.45/login
+Malicious|http://192.0.2.45/secure/login/verify-bank.php
+Malicious|http://secure-login.examplebank.verify.xn--pypal-4ve.top/account/update?session=9f8e7d6c5b4a&redirect=confirm
+Malicious|https://a.b.c.d.examplebank.example.top/login/verify/update/secure/bank?session=abc123def456ghi789

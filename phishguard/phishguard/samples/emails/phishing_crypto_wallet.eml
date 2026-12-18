@@ -1,0 +1,33 @@
+From: "Crypto Exchange Security" <noreply@cryptoexchange-secure.example.top>
+Reply-To: support@cryptowallet-help.example.xyz
+To: investor@example.test
+Subject: URGENT: Unusual login attempt – verify your wallet immediately
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="pgc1"
+
+--pgc1
+Content-Type: text/plain; charset=utf-8
+
+SECURITY ALERT
+
+We detected an unusual login attempt from an unrecognized device.
+
+IMMEDIATE ACTION REQUIRED: Your account will be LOCKED within 2 hours
+unless you verify your wallet and confirm your one-time code.
+
+Enter your password, verification code, and wallet PIN at:
+http://cryptoexchange-secure.verify.login.example.top/account/verify?token=a9b8c7
+
+If you do not act now, your funds may be at risk.
+Crypto Exchange Security Team
+
+--pgc1
+Content-Type: text/html; charset=utf-8
+
+<html><body>
+<p><strong>SECURITY ALERT</strong></p>
+<p>We detected an unusual sign-in. Act now. Your account will be locked.</p>
+<p>Verify at <a href="http://192.0.2.100/wallet/verify?id=x9y8z7">https://www.cryptoexchange.example.com/secure-login</a></p>
+<p>Confirm your password and one-time code immediately.</p>
+</body></html>
+--pgc1--

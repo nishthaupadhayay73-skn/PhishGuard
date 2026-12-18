@@ -1,0 +1,10 @@
+From: Example News <news@example.test>
+To: student@example.test
+Subject: Your weekly study digest
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+Here are this week's notes. Read the full guide at https://docs.example.test/guide
+
+Thanks for reading.

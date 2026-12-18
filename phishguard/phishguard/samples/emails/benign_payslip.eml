@@ -1,0 +1,16 @@
+From: HR Department <hr@example-corp.test>
+To: employee@example.test
+Subject: Your payslip for April is ready
+Content-Type: text/plain; charset=utf-8
+
+Hi,
+
+Your payslip for April 2026 is now available in the HR portal.
+
+Log in at https://hr.example-corp.test/payslips to view and download it.
+
+If you have questions, please contact payroll@example-corp.test.
+
+Best regards,
+Human Resources
+Example Corp

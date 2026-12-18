@@ -1,0 +1,20 @@
+From: "Example Bank Security" <security@examplebank.test>
+Reply-To: helpdesk@mail-support.example.top
+To: customer@example.test
+Subject: URGENT: account suspended - verify now
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="pgb1"
+
+--pgb1
+Content-Type: text/plain; charset=utf-8
+
+Your account has been suspended. Act now. Confirm your password and one-time code
+within 24 hours at http://192.0.2.45/secure/login
+
+--pgb1
+Content-Type: text/html; charset=utf-8
+
+<html><body><p>Your account has been suspended due to unusual activity.</p>
+<p>Sign in at <a href="http://examplebank.verify-account.example.top/login?id=1">https://www.examplebank.test/login</a>
+to keep your account.</p></body></html>
+--pgb1--
